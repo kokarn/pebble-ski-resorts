@@ -21,20 +21,22 @@ select{width:100%;padding:11px 13px;font-size:15px;border-radius:11px;border:1px
 <h1>🎿 Ski Resorts</h1>
 <p class="subtitle">Open lifts, runs, snow depth and weather for your resort, as metrics for plugin watchfaces.</p>
 <section><h2>Now</h2><div id="status">Loading…</div></section>
-<section><h2>Resort</h2><label for="r">Resort</label><select id="r"></select>
+<section><h2>Resort</h2><label for="r">Resort</label><select id="r">
+<option value="kungsberget">Kungsberget</option>
+<option value="bjursas">Bjursås</option>
+<option value="romme">Romme Alpin</option>
+<option value="salen">Sälen</option>
+<option value="are">Åre</option>
+<option value="idre">Idre Fjäll</option>
+<option value="klappen">Kläppen</option>
+</select>
 <p class="hint" id="saved"></p></section>
 <section><h2>Metrics</h2><p class="hint">Source <code>ski/resort</code>: <code>lifts</code>, <code>runs</code>, <code>depth</code>, <code>new_snow</code>, <code>temp</code>, <code>wind</code>, <code>snow_3d</code> (forecast snowfall, 3 days), <code>summary</code>, <code>name</code>. Lifts/runs/depth from Freeride (SLAO, updated daily); weather from Open-Meteo. Refreshes hourly.</p></section>
 </main>
 <script>
-function send(m){return new Promise(r=>{const h=e=>{window.removeEventListener('message',h);r(e.data)};window.addEventListener('message',h);parent.postMessage(m,'*')})}
-(async()=>{
- const d=await send({type:'get'}),sel=document.getElementById('r');
- (d.resorts||[]).forEach(x=>{const o=document.createElement('option');o.value=x.id;o.textContent=x.name;sel.appendChild(o)});
- const ids=(d.resorts||[]).map(x=>x.id);
- // stored value is slug for kungsberget etc; map back to id
- sel.value=ids.includes(d.resort)?d.resort:(ids.find(id=>id.startsWith((d.resort||'').split('-')[0]))||'kungsberget');
- document.getElementById('status').textContent=d.current||'No reading yet — check Internet permission for freeride.se and api.open-meteo.com.';
- sel.onchange=async()=>{await send({type:'set',resort:sel.value});document.getElementById('saved').textContent='Saved. Refreshing metrics…';
-  const n=await send({type:'get'});document.getElementById('status').textContent=n.current||'Saved.';document.getElementById('saved').textContent='Saved.'};
-})();
+var sel=document.getElementById('r');
+function send(m){return Pebble.sendMessage('plugin',m);}
+function show(d){if(d&&d.resort)sel.value=d.resort;document.getElementById('status').textContent=(d&&d.current)||'No reading yet.';}
+sel.onchange=async function(){document.getElementById('saved').textContent='Saving…';await send({type:'set',resort:sel.value});document.getElementById('saved').textContent='Saved. Refreshing…';show(await send({type:'get'}));document.getElementById('saved').textContent='Saved.';};
+Pebble.addEventListener('ready',async function(event){if(event.target!=='plugin')return;show(await send({type:'get'}));});
 </script></body></html>

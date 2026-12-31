@@ -35,5 +35,5 @@ cd plugin && node --test test/*.test.cjs
 pebble build   # -> build/plugin.pbw
 ```
 
-v0.1.0, built 2026-12-31 with Pebble SDK 4.44 / pebble-tool 5.5.1.
+v0.1.1, built 2026-12-31 with Pebble SDK 4.44 / pebble-tool 5.5.1.
 Live Freeride parsing verified for all seven resorts that day.
