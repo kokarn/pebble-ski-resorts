@@ -1,0 +1,83 @@
+{
+  "author": "Oskar Risberg",
+  "name": "ski-resorts",
+  "pebble": {
+    "configPage": "src/config.html",
+    "displayName": "Ski Resorts",
+    "plugin": {
+      "description": "Swedish ski resort metrics for plugin watchfaces: open lifts and runs, piste snow depth and new snow (Freeride/SLAO), temperature, wind and forecast snowfall (Open-Meteo). Source ski/resort. Pick your resort in settings.",
+      "script": "src/plugin/index.js",
+      "sources": [
+        {
+          "category": "ski",
+          "items": [
+            "resort"
+          ],
+          "properties": {
+            "lifts": [
+              "shortText",
+              "longText",
+              "numericValue"
+            ],
+            "name": [
+              "shortText"
+            ],
+            "runs": [
+              "shortText",
+              "longText"
+            ],
+            "snow_3d": [
+              "shortText",
+              "longText",
+              "numericValue"
+            ],
+            "summary": [
+              "shortText",
+              "longText"
+            ],
+            "temp": [
+              "shortText",
+              "longText"
+            ],
+            "wind": [
+              "shortText",
+              "longText"
+            ],
+            "depth": [
+              "shortText",
+              "longText",
+              "numericValue"
+            ],
+            "new_snow": [
+              "shortText",
+              "longText",
+              "numericValue"
+            ]
+          },
+          "suggestedRefreshIntervalSec": 3600,
+          "supportsMultiple": false
+        }
+      ]
+    },
+    "projectType": "plugin",
+    "sdkVersion": "3",
+    "usesPermissions": [
+      {
+        "name": "Internet",
+        "parameters": {
+          "domains": [
+            "www.freeride.se",
+            "api.open-meteo.com"
+          ]
+        },
+        "reason": "Fetch lift/run status and weather forecast",
+        "required": true
+      }
+    ],
+    "uuid": "b3e8f2a4-6c1d-4e7a-9f02-5d8a1c4b7e60"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.cjs"
+  },
+  "version": "0.1.0"
+}
